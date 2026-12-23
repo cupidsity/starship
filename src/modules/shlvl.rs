@@ -23,6 +23,8 @@ pub fn module<'a>(context: &'a Context) -> Option<Module<'a>> {
         return None;
     }
 
+    let shlvl = shlvl + config.adjust;
+
     let shlvl_str = &shlvl.to_string();
 
     let mut repeat_count: usize = if config.repeat {
@@ -109,6 +111,37 @@ mod tests {
             .env(SHLVL_ENV_VAR, "2")
             .collect();
         let expected = Some(format!("{} ", style().paint("↕️  2")));
+
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn adjust() {
+        let actual = ModuleRenderer::new("shlvl")
+            .config(toml::toml! {
+                [shlvl]
+                disabled = false
+                adjust = -1
+            })
+            .env(SHLVL_ENV_VAR, "2")
+            .collect();
+        let expected = Some(format!("{} ", style().paint("↕️  1")));
+
+        assert_eq!(expected, actual);
+    }
+
+    #[test]
+    fn adjust_does_not_affect_threshold() {
+        let actual = ModuleRenderer::new("shlvl")
+            .config(toml::toml! {
+                [shlvl]
+                disabled = false
+                adjust = -1
+                threshold = 2
+            })
+            .env(SHLVL_ENV_VAR, "2")
+            .collect();
+        let expected = Some(format!("{} ", style().paint("↕️  1")));
 
         assert_eq!(expected, actual);
     }

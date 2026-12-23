@@ -4769,6 +4769,7 @@ set to a number and meets or exceeds the specified threshold.
 | Option          | Default                      | Description                                                         |
 | --------------- | ---------------------------- | ------------------------------------------------------------------- |
 | `threshold`     | `2`                          | Display threshold.                                                  |
+| `adjust`        | `0`                          | Number added to `SHLVL` before it is displayed.                     |
 | `format`        | `'[$symbol$shlvl]($style) '` | The format for the module.                                          |
 | `symbol`        | `'↕️  '`                     | The symbol used to represent the `SHLVL`.                           |
 | `repeat`        | `false`                      | Causes `symbol` to be repeated by the current `SHLVL` amount.       |

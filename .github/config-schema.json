@@ -1750,6 +1750,7 @@
       "$ref": "#/$defs/ShLvlConfig",
       "default": {
         "threshold": 2,
+        "adjust": 0,
         "format": "[$symbol$shlvl]($style) ",
         "symbol": "↕️  ",
         "repeat": false,
@@ -6781,6 +6782,11 @@
           "type": "integer",
           "format": "int64",
           "default": 2
+        },
+        "adjust": {
+          "type": "integer",
+          "format": "int64",
+          "default": 0
         },
         "format": {
           "type": "string",
